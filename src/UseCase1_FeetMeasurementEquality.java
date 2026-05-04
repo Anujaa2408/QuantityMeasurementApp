@@ -4,17 +4,15 @@ public class UseCase1_FeetMeasurementEquality {
      UC1 - Feet Measurement Equality
 
      Preconditions:
-     - The QuantityMeasurementApp class is instantiated.
      - Two numerical values in feet are provided.
 
      Main Flow:
-     - User inputs two numerical values in feet.
-     - The class validates the input values.
-     - The class compares both values.
-     - Result is returned.
+     - User inputs two numerical values.
+     - Values are validated.
+     - Compared for equality.
 
      Postconditions:
-     - Returns true or false based on equality.
+     - Returns true or false.
     */
 
     public static boolean areEqual(double value1, double value2) {
