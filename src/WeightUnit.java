@@ -1,22 +1,24 @@
-public enum WeightUnit {
+public enum WeightUnit implements IMeasurable {
 
     KG(1.0),
-    GRAM(0.001),        // 1 g = 0.001 kg
-    POUND(0.453592);    // 1 lb = 0.453592 kg
+    GRAM(0.001),
+    POUND(0.453592);
 
-    private final double toKgFactor;
+    private final double factor;
 
-    WeightUnit(double toKgFactor) {
-        this.toKgFactor = toKgFactor;
+    WeightUnit(double factor) {
+        this.factor = factor;
     }
 
-    // Convert to base unit (kg)
     public double toBase(double value) {
-        return value * toKgFactor;
+        return value * factor;
     }
 
-    // Convert from base unit (kg)
     public double fromBase(double baseValue) {
-        return baseValue / toKgFactor;
+        return baseValue / factor;
+    }
+
+    public String getUnitName() {
+        return this.name();
     }
 }
