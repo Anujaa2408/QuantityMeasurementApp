@@ -52,22 +52,28 @@ public class UseCase10_GenericQuantity {
 
     public static void main(String[] args) {
 
-        // LENGTH
+        // 🔹 LENGTH
         Quantity<LengthUnit> l1 = new Quantity<>(1, LengthUnit.FEET);
         Quantity<LengthUnit> l2 = new Quantity<>(12, LengthUnit.INCH);
 
         System.out.println("Length Equal: " + l1.equals(l2));
+        System.out.println("Length Add: " + l1.add(l2));
+        System.out.println("Length Convert: " + l1.convertTo(LengthUnit.INCH));
 
-        // WEIGHT
+        // 🔹 WEIGHT
         Quantity<WeightUnit> w1 = new Quantity<>(1, WeightUnit.KG);
         Quantity<WeightUnit> w2 = new Quantity<>(1000, WeightUnit.GRAM);
 
         System.out.println("Weight Equal: " + w1.equals(w2));
-
-        // ADDITION
-        System.out.println("Length Add: " + l1.add(l2));
-
-        // CONVERSION
+        System.out.println("Weight Add: " + w1.add(w2));
         System.out.println("Weight Convert: " + w1.convertTo(WeightUnit.POUND));
+
+        // 🔹 VOLUME (UC11)
+        Quantity<VolumeUnit> v1 = new Quantity<>(1, VolumeUnit.LITRE);
+        Quantity<VolumeUnit> v2 = new Quantity<>(1000, VolumeUnit.MILLILITRE);
+
+        System.out.println("Volume Equal: " + v1.equals(v2));
+        System.out.println("Volume Add: " + v1.add(v2));
+        System.out.println("Volume Convert: " + v1.convertTo(VolumeUnit.GALLON));
     }
 }
